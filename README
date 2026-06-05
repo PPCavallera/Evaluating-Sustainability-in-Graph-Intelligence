@@ -1,0 +1,112 @@
+# Evaluating Sustainability in Graph Intelligence
+
+
+## Abstract
+
+            Temporal graph learning has emerged as a key paradigm for modeling dynamic
+            interactions in evolving networks. While recent methods have
+            achieved remarkable predictive performance, their computational and energy
+            costs have received comparatively little attention, despite their
+            growing impact on the scalability and sustainability of graph
+            analytics. This paper introduces a multi-objective evaluation framework
+            for assessing temporal graph learning algorithms beyond predictive accuracy.
+            The proposed framework jointly analyzes predictive performance, execution
+            time, and energy consumption, enabling a principled characterization
+            of efficiency-performance trade-offs across diverse graph topologies,
+            temporal dynamics, and hardware settings. Through an extensive
+            empirical study, we show that substantial reductions in computational
+            cost can be achieved without compromising analytical effectiveness.
+            Our results indicate that selecting algorithms under physical-efficiency
+            constraints can reduce execution time by up to 98\% and energy consumption
+            by up to 96\%, while improving predictive performance by 5.9\%. These
+            findings challenge the common assumption that higher efficiency necessarily
+            comes at the expense of accuracy. More broadly, this work advocates for
+            integrating sustainability-oriented metrics into the evaluation and deployment
+            of temporal graph learning systems and provides a practical framework
+            for supporting environmentally responsible graph analytics.
+
+## Datasets
+
+DATASETS AVAIBLE AT : https://drive.google.com/drive/folders/1qvfHgZf4vDhBtwi1potBh0ZAXET-9Mvz?usp=drive_link
+
+| Dataset Name | Number of nodes | Number of timestamps |
+| -------- | :--------: | :--------: |
+| ChickenPox  Hungary | 20 | 522 |
+| Wikipedia Math | 1068 | 731 |
+| METR-LA | 207 | 34272 |
+
+## Models
+
+### Temporal Graph Neural Networks (TGNNs)
+These models are utilized for forecasting and predictive tasks on temporal graphs.
+
+* **DCRNN (Diffusion Convolutional Recurrent Neural Network)** 
+  * **Description:** A heavy forecasting architecture that integrates bidirectional random walks with an Encoder-Decoder GRU. It serves as a benchmark for memory-intensive operations.
+  * **Paper:** Li, Y., Yu, R., Shahabi, C., Liu, Y.: *Diffusion convolutional recurrent neural network: Data-driven traffic forecasting* (2018).
+  * [cite_start]**Implementation:** [PyTorch Geometric Temporal](https://pytorch-geometric-temporal.readthedocs.io) 
+
+* [cite_start]**GConvGRU (Graph Convolutional GRU)** 
+  * **Description:** A streamlined recurrent baseline that approximates graph convolution using Chebyshev polynomials, offering a lightweight alternative to DCRNN.
+  * **Paper:** Seo, Y., Defferrard, M., Vandergheynst, P., Bresson, X.: *Structured Sequence Modeling with Graph Convolutional Recurrent Networks* (2018).
+  * [cite_start]**Implementation:** [PyTorch Geometric Temporal](https://pytorch-geometric-temporal.readthedocs.io) 
+
+* [cite_start]**DyGrAE (Dynamic Graph Autoencoder)** [cite: 505, 709, 712]
+  * **Description:** An unsupervised architecture composed of a graph-based encoder and decoder, focusing on reconstructing dynamic graph snapshots.
+  * **Papers:**
+    * Taheri, A., Berger-Wolf, T.: *Predictive temporal embedding of dynamic graphs* (2019).
+    * Taheri, A., Gimpel, K., Berger-Wolf, T.: *Learning to Represent the Evolution of Dynamic Graphs with Recurrent Models* (2019).
+  * [cite_start]**Implementation:** [PyTorch Geometric Temporal](https://pytorch-geometric-temporal.readthedocs.io) 
+
+---
+
+### Temporal Graph Clustering Algorithms
+These algorithms are applied for community detection and graph partitioning.
+
+* [cite_start]**K-Means** 
+  * **Description:** A partition-based clustering method that iteratively minimizes the variance within $k$ clusters. It serves as a computationally efficient baseline with complexity $O(n)$.
+  * **Implementation:** [scikit-learn](https://scikit-learn.org/stable/)
+
+* [cite_start]**Agglomerative Clustering** 
+  * **Description:** A hierarchical bottom-up approach that merges pairs of clusters based on linkage distance. It typically exhibits higher memory complexity ($O(n^{3})$ or $O(n^{2})$ depending on linkage).
+  * **Implementation:** [scikit-learn](https://scikit-learn.org/stable/)
+
+* [cite_start]**Spectral Clustering** 
+  * **Description:** A technique that uses the eigenvalues of the similarity matrix to perform dimensionality reduction before clustering. It is noted for being computationally intensive due to the eigen-decomposition step.
+  * **Paper:** Klus, S., Djurdjevac Conrad, N.: *Koopman-Based Spectral Clustering of Directed and Time-Evolving Graphs* (2023).
+  * **Implementation:** Reference implementation by Klus et al.
+
+
+## How to install
+
+Install packages from requirement.txt  
+
+```
+pip install -r requirements.txt
+```
+
+
+## Description
+
+The TGA-Consumption folder and its files present the code to monitor sustainability and efficiency of different models. 
+
+GPU frequencies can be adapted using :  
+
+```
+sudo nvidia-smi -lgc min_frequency, max_frequency
+```
+
+List of available frequencies : 
+
+```
+nvidia-smi -q -d SUPPORTED_CLOCKS
+```
+
+CPU available cores can be affected using : 
+
+```
+export OMP_NUM_THREADS=num_threads
+export MKL_NUM_THREADS=num_threads
+export OPENBLAS_NUM_THREADS=num_threads
+export VECLIB_MAXIMUM_THREADS=num_threads
+export NUMEXPR_NUM_THREADS=num_threads
+```
